@@ -1,0 +1,357 @@
+{
+  "metadata": {
+    "deploymentName": "PrmDpTest",
+    "projectVersion": "test",
+    "frameworkVersion": "test",
+    "libraryVersions": [],
+    "dictionarySpecVersion": "1.0.0"
+  },
+  "typeDefinitions": [
+    {
+      "kind": "alias",
+      "qualifiedName": "FwIdType",
+      "type": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      },
+      "underlyingType": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwDpIdType",
+      "type": {
+        "name": "FwIdType",
+        "kind": "qualifiedIdentifier"
+      },
+      "underlyingType": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwPrmIdType",
+      "type": {
+        "name": "FwIdType",
+        "kind": "qualifiedIdentifier"
+      },
+      "underlyingType": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwPacketDescriptorType",
+      "type": {
+        "name": "FwIdType",
+        "kind": "qualifiedIdentifier"
+      },
+      "underlyingType": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwDpPriorityType",
+      "type": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      },
+      "underlyingType": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwSizeStoreType",
+      "type": {
+        "name": "U16",
+        "kind": "integer",
+        "size": 16,
+        "signed": false
+      },
+      "underlyingType": {
+        "name": "U16",
+        "kind": "integer",
+        "size": 16,
+        "signed": false
+      }
+    },
+    {
+      "kind": "alias",
+      "qualifiedName": "FwTimeContextStoreType",
+      "type": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      },
+      "underlyingType": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      }
+    },
+    {
+      "kind": "enum",
+      "qualifiedName": "Fw.DpState",
+      "representationType": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      },
+      "enumeratedConstants": [
+        {
+          "name": "UNTRANSMITTED",
+          "value": 0
+        },
+        {
+          "name": "PARTIAL",
+          "value": 1
+        },
+        {
+          "name": "TRANSMITTED",
+          "value": 2
+        }
+      ],
+      "default": "Fw.DpState.UNTRANSMITTED"
+    },
+    {
+      "kind": "enum",
+      "qualifiedName": "Fw.DpCfg.ProcType",
+      "representationType": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      },
+      "enumeratedConstants": [
+        {
+          "name": "PROC_TYPE_ZERO",
+          "value": 1
+        },
+        {
+          "name": "PROC_TYPE_ONE",
+          "value": 2
+        },
+        {
+          "name": "PROC_TYPE_TWO",
+          "value": 4
+        }
+      ],
+      "default": "Fw.DpCfg.ProcType.PROC_TYPE_ZERO"
+    },
+    {
+      "kind": "enum",
+      "qualifiedName": "Test.Mode",
+      "representationType": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      },
+      "enumeratedConstants": [
+        {
+          "name": "OFF",
+          "value": 0
+        },
+        {
+          "name": "ON",
+          "value": 1
+        },
+        {
+          "name": "AUTO",
+          "value": 2
+        }
+      ],
+      "default": "Test.Mode.OFF"
+    },
+    {
+      "kind": "array",
+      "qualifiedName": "Test.Gains",
+      "size": 3,
+      "elementType": {
+        "name": "F32",
+        "kind": "float",
+        "size": 32
+      },
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "struct",
+      "qualifiedName": "Test.Limits",
+      "members": {
+        "low": {
+          "type": {
+            "name": "I16",
+            "kind": "integer",
+            "size": 16,
+            "signed": true
+          },
+          "index": 0
+        },
+        "high": {
+          "type": {
+            "name": "I16",
+            "kind": "integer",
+            "size": 16,
+            "signed": true
+          },
+          "index": 1
+        }
+      }
+    }
+  ],
+  "constants": [
+    {
+      "kind": "constant",
+      "qualifiedName": "Fw.DpCfg.CONTAINER_USER_DATA_SIZE",
+      "type": {
+        "name": "U64",
+        "kind": "integer",
+        "size": 64,
+        "signed": false
+      },
+      "value": 32
+    }
+  ],
+  "commands": [],
+  "events": [],
+  "telemetryChannels": [],
+  "telemetryPacketSets": [],
+  "parameters": [
+    {
+      "name": "sensor.THRESHOLD",
+      "type": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      },
+      "id": 256
+    },
+    {
+      "name": "sensor.OFFSET",
+      "type": {
+        "name": "I16",
+        "kind": "integer",
+        "size": 16,
+        "signed": true
+      },
+      "id": 257
+    },
+    {
+      "name": "sensor.RATE",
+      "type": {
+        "name": "F32",
+        "kind": "float",
+        "size": 32
+      },
+      "id": 258
+    },
+    {
+      "name": "sensor.ENABLED",
+      "type": {
+        "name": "bool",
+        "kind": "bool",
+        "size": 8
+      },
+      "id": 259
+    },
+    {
+      "name": "sensor.MODE",
+      "type": {
+        "name": "Test.Mode",
+        "kind": "qualifiedIdentifier"
+      },
+      "id": 260
+    },
+    {
+      "name": "sensor.GAINS",
+      "type": {
+        "name": "Test.Gains",
+        "kind": "qualifiedIdentifier"
+      },
+      "id": 261
+    },
+    {
+      "name": "sensor.LIMITS",
+      "type": {
+        "name": "Test.Limits",
+        "kind": "qualifiedIdentifier"
+      },
+      "id": 262
+    },
+    {
+      "name": "ctrl.LABEL",
+      "type": {
+        "name": "string",
+        "kind": "string",
+        "size": 16
+      },
+      "id": 512
+    }
+  ],
+  "records": [
+    {
+      "name": "prmDpWriter.EntryRecord",
+      "type": {
+        "name": "U8",
+        "kind": "integer",
+        "size": 8,
+        "signed": false
+      },
+      "array": true,
+      "id": 0
+    },
+    {
+      "name": "other.Sample",
+      "type": {
+        "name": "U32",
+        "kind": "integer",
+        "size": 32,
+        "signed": false
+      },
+      "array": false,
+      "id": 4096
+    }
+  ],
+  "containers": [
+    {
+      "name": "prmDpWriter.EntryContainer",
+      "id": 0,
+      "defaultPriority": 10
+    },
+    {
+      "name": "other.Container",
+      "id": 4096,
+      "defaultPriority": 5
+    }
+  ]
+}

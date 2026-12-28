@@ -8,6 +8,7 @@ from typing import List, Optional
 from fprime_gds.common.models.dictionaries import Dictionaries
 from fprime_gds.common.dp.comlog import CHANNEL_LOG_NAME, DEFAULT_SENTRY, EVENT_LOG_NAME, ComLoggerDpDecoder, write_collected_logs, write_json, write_text
 from fprime_gds.common.dp.decoder import DataProductDecoder
+from fprime_gds.common.dp.prm_dp import PrmDpDecoder, find_data_products, format_output, merge_entries
 from fprime_gds.common.dp.validator import DataProductValidator
 
 # Matches the container id in file names produced by Svc::DpWriter (see DP_FILENAME_FORMAT in
@@ -153,6 +154,16 @@ def main():
     comlog_parser.add_argument("--no-sentry", action="store_true", help="Do not check the sentry of each record")
     comlog_parser.add_argument("--no-crc", action="store_true", help="Do not check the header and data CRCs")
 
+    prm_parser = subcommands_parser.add_parser('prm', help='Decode Svc.PrmDpWriter data products into parameter values')
+    prm_input = prm_parser.add_mutually_exclusive_group(required=True)
+    prm_input.add_argument("-b", "--bin-file", help="Path to a PrmDpWriter data product file (.fdp)")
+    prm_input.add_argument("-B", "--bin-dir", help="Directory of data products; every PrmDpWriter product in it is merged and any other .fdp file is skipped")
+    prm_parser.add_argument("-d", "--dictionary", required=True, help="Path to F Prime JSON Dictionary")
+    prm_parser.add_argument("-o", "--output", help="Write the output to this file instead of standard output")
+    prm_parser.add_argument("-f", "--format", choices=["table", "json"], default="table", help="Output format (default: table)")
+    prm_parser.add_argument("--all", action="store_true", help="List every value found, with its container time and file, instead of only the latest value of each parameter")
+    prm_parser.add_argument("--instance", help="Name of the PrmDpWriter component instance, if its name does not contain PrmDpWriter")
+
     validate_parser = subcommands_parser.add_parser('validate', help='Validate a data product')
     validate_parser.add_argument("-b", "--bin-file", required=True, help="Path to input data product binary file (.fdp)")
     validate_parser.add_argument("-d", "--dictionary", required=False, help="Path to F Prime JSON Dictionary")
@@ -223,6 +234,33 @@ def main():
         )
         failures = comlog_files(decoder, bin_files, args, output)
         return 1 if failures else 0
+
+    elif args.command == "prm":
+        if args.bin_dir is not None:
+            bin_dir = Path(args.bin_dir)
+            if not bin_dir.is_dir():
+                prm_parser.error(f"{args.bin_dir} is not a directory")
+            bin_files = find_data_products(bin_dir)
+            if not bin_files:
+                print(f"No .fdp files found in {bin_dir}", file=sys.stderr)
+                return 1
+        else:
+            bin_files = [Path(args.bin_file)]
+        decoder = PrmDpDecoder(args.dictionaries, instance=args.instance)
+        if not decoder.container_ids:
+            print(f"Error: {args.dictionary} defines no PrmDpWriter EntryContainer", file=sys.stderr)
+            return 1
+        files = [decoder.decode_file(bin_file) for bin_file in bin_files]
+        prm_files = [file for file in files if file.is_prm_dp]
+        text = format_output(files, merge_entries(prm_files, keep_all=args.all), args.format, args.all)
+        if args.output:
+            Path(args.output).write_text(text + "\n")
+            print(f"Wrote {args.output}")
+        else:
+            print(text)
+        print(f"{len(prm_files)} PrmDpWriter data products decoded, {len(files) - len(prm_files)} other files skipped",
+              file=sys.stderr)
+        return 1 if any(not file.ok for file in files if file.is_prm_dp or file.error) else 0
 
     elif args.command == "validate":
         success = DataProductValidator(
